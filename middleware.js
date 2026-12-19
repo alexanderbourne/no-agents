@@ -7,7 +7,7 @@
 // Also matches the plain-SPA entry paths (no route-specific SEO block) so the
 // entity fix below applies wherever the app's single index.html gets served:
 // '/' itself, and every path vercel.json rewrites straight to '/'.
-export const config = { matcher: ['/', '/sell', '/buy', '/fractional', '/for-agents', '/my-listing', '/legal', '/refer', '/offer/:path*', '/contract/:path*'] };
+export const config = { matcher: ['/', '/home', '/sell', '/buy', '/fractional', '/for-agents', '/my-listing', '/legal', '/refer', '/offer/:path*', '/contract/:path*'] };
 
 const BASE = 'https://www.no-agents.com.au';
 
@@ -110,6 +110,25 @@ const ROUTES = {
 
 export default async function middleware(request) {
   const url = new URL(request.url);
+
+  // Homepage is now the $4,990 licensed agent landing page (agent/index.html).
+  // Only a plain visit to '/' gets it: any app query (payment=, listingId=,
+  // session_id= ...) still loads the original app, and ad tracking params
+  // (utm_*, gclid ...) do not count. The original app homepage stays at /home.
+  // To restore the old homepage, delete this block.
+  if (url.pathname === '/') {
+    const TRACKING = /^(utm_|gclid$|gbraid$|wbraid$|fbclid$|msclkid$|sent$)/;
+    const appQuery = [...url.searchParams.keys()].some(k => !TRACKING.test(k));
+    if (!appQuery) {
+      const landing = await fetch(new URL('/agent', url));
+      if (landing.ok) {
+        return new Response(await landing.text(), {
+          status: 200,
+          headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' },
+        });
+      }
+    }
+  }
   const route = ROUTES[url.pathname];
 
   // IMPORTANT: never fetch(new URL('/', url)) here — '/' is now itself in
