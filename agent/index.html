@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Agents | A licensed agent for $4,990, paid only when you sell</title>
+<meta name="description" content="Sell your Brisbane home with a licensed agent for a fixed $4,990. Nothing upfront. We pay your listing and photos. Not sold in 90 days? You owe nothing.">
+<style>
+  :root{--ink:#0f1b2d;--muted:#4b5a6e;--accent:#0b6bcb;--bg:#f5f8fc;--ok:#127a3e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.55}
+  header{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:auto}
+  header b{font-size:20px}
+  header a{color:var(--accent);font-weight:600;text-decoration:none}
+  .hero{background:var(--bg);padding:56px 24px}
+  .wrap{max-width:1080px;margin:auto}
+  h1{font-size:40px;line-height:1.15;margin:0 0 14px}
+  .lead{font-size:19px;color:var(--muted);max-width:640px}
+  .cta{display:inline-block;margin-top:22px;background:var(--accent);color:#fff;padding:14px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+  .card{background:#fff;border:1px solid #dde5ef;border-radius:10px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  section{padding:48px 24px}
+  table{border-collapse:collapse;width:100%;max-width:720px}
+  td,th{border-bottom:1px solid #dde5ef;padding:10px;text-align:left}
+  th{background:var(--bg)}
+  .ok{color:var(--ok);font-weight:700}
+  form{display:grid;gap:12px;max-width:520px}
+  input,select,textarea{padding:12px;border:1px solid #c7d3e2;border-radius:8px;font:inherit}
+  button{background:var(--accent);color:#fff;border:0;padding:14px;border-radius:8px;font-weight:700;font:inherit;cursor:pointer}
+  .ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);margin-left:8px}
+  .hp{position:absolute;left:-9999px}
+  .msg{padding:16px;border-radius:8px;background:#e7f6ed;color:var(--ok);font-weight:600;max-width:520px}
+  .err{background:#fdecec;color:#a11}
+  footer{padding:28px 24px;color:var(--muted);font-size:14px;background:var(--bg)}
+</style>
+</head>
+<body>
+<header>
+  <b>No Agents</b>
+  <a href="tel:+61485043210">Call 0485 043 210</a>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>A licensed agent sells your home for $4,990. You pay only when it settles.</h1>
+    <p class="lead">No commission. Nothing upfront. We pay for your realestate.com.au and Domain listing, photos and signboard. If your home has not sold in 90 days you walk away and owe nothing.</p>
+    <a class="cta" href="#appraisal">Get a free appraisal</a>
+    <a class="cta ghost" href="tel:+61485043210">Call 0485 043 210</a>
+    <div class="grid">
+      <div class="card"><h3>Fixed $4,990 including GST</h3>Paid from the sale proceeds at settlement. Not a percentage of your price.</div>
+      <div class="card"><h3>A real agent, start to finish</h3>Pricing, marketing, inspections, negotiation, contract and settlement. You do none of it unless you want to.</div>
+      <div class="card"><h3>No sale, no fee</h3>Not sold in 90 days? You owe nothing, including the marketing we paid for.</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What you keep</h2>
+    <table>
+      <tr><th>On an $850,000 home</th><th>Typical agent at 2.5%</th><th>No Agents</th></tr>
+      <tr><td>Agent fee</td><td>$21,250</td><td class="ok">$4,990</td></tr>
+      <tr><td>Marketing paid upfront</td><td>$2,000 to $5,000</td><td class="ok">$0</td></tr>
+      <tr><td>If it does not sell</td><td>You still pay marketing</td><td class="ok">$0</td></tr>
+    </table>
+  </div>
+</section>
+
+<section style="background:var(--bg)">
+  <div class="wrap">
+    <h2>Already selling privately?</h2>
+    <p class="lead">You have done the listing. Let a licensed agent handle the hard part: qualifying buyers, negotiating the price, the contract and chasing the conditions to settlement. Still no commission.</p>
+  </div>
+</section>
+
+<section id="appraisal">
+  <div class="wrap">
+    <h2>Free appraisal within 24 hours</h2>
+    <p class="lead">Leave your details and I will call you, or call me now on <a href="tel:+61485043210">0485 043 210</a>.</p>
+    <div id="msg" class="msg" hidden></div>
+    <form id="af" action="/api/appraisal" method="post">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input name="name" placeholder="Your name" required>
+      <input name="phone" placeholder="Mobile" required>
+      <input name="email" type="email" placeholder="Email">
+      <input name="address" placeholder="Property address" required>
+      <select name="timing">
+        <option>Selling in the next 3 months</option>
+        <option>Selling in 3 to 12 months</option>
+        <option>Already listed privately</option>
+        <option>Just curious</option>
+      </select>
+      <button type="submit">Book my free appraisal</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    No Agents. Licensee: Alexander Bourne, licensed real estate agent, Queensland licence 4542501. Fee includes GST and is payable at settlement under your appointment form. Marketing we pay for is not recovered if your home does not sell within 90 days.
+  </div>
+</footer>
+<script>
+(function(){
+  var f=document.getElementById('af'),m=document.getElementById('msg');
+  function show(t,bad){m.textContent=t;m.className='msg'+(bad?' err':'');m.hidden=false;}
+  if(location.search.indexOf('sent=1')>-1){show('Thanks. I will call you within 24 hours.');f.hidden=true;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
+    fetch('/api/appraisal',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');});})
+      .then(function(){f.hidden=true;show('Thanks. I will call you within 24 hours.');if(window.gtag)gtag('event','generate_lead');})
+      .catch(function(){b.disabled=false;b.textContent='Book my free appraisal';show('That did not send. Please call 0485 043 210.',true);});
+  });
+})();
+</script>
+</body>
+</html>
