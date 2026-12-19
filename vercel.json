@@ -16,7 +16,7 @@
     { "path": "/api/cron-publish", "schedule": "0 21 * * *" }
   ],
   "rewrites": [
-    { "source": "/home", "destination": "/index.html" },
+    { "source": "/home", "destination": "/" },
     { "source": "/leads", "destination": "/leads.html" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/portal", "destination": "/portal.html" },
