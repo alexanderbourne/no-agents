@@ -91,7 +91,7 @@
   .lines{border-top:1px solid var(--line)}
   .ln{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
   .ln b{font-weight:700}
-  .ln .x{color:var(--mute);text-decoration:line-through}
+  .ln .strike{color:var(--mute);text-decoration:line-through}
   .keep{margin-top:18px;background:var(--goldl);border-radius:var(--r);padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
   .keep span{font-weight:600;font-size:14px}
   .keep b{font-size:30px;font-weight:800;letter-spacing:-.03em}
@@ -289,7 +289,7 @@
       <input type="range" id="cr" min="400000" max="2500000" step="10000" value="850000" aria-label="Home price">
       <div class="rng"><span>$400k</span><span>$2.5m</span></div>
       <div class="lines">
-        <div class="ln"><span>Typical agent at 2.5%</span><b class="x" id="ct">$21,250</b></div>
+        <div class="ln"><span>Typical agent at 2.5%</span><b class="strike" id="ct">$21,250</b></div>
         <div class="ln"><span>No Agents, including GST</span><b>$4,990</b></div>
       </div>
       <div class="keep"><span>You keep</span><b id="ck">$16,260</b></div>
