@@ -78,10 +78,16 @@ Return ONLY valid JSON, no markdown, no explanation. Use this exact schema:
 
       const raw = summaryResponse.content[0].text.trim();
       try {
-        parsed = JSON.parse(raw);
+        // The model sometimes wraps the JSON in ```json fences or adds a line
+        // around it, so take the outermost {...} block before parsing.
+        const start = raw.indexOf('{');
+        const end = raw.lastIndexOf('}');
+        const jsonText = start !== -1 && end > start ? raw.slice(start, end + 1) : raw;
+        parsed = { ...parsed, ...JSON.parse(jsonText) };
         actionItems = parsed.actionItems || [];
         summary = `${parsed.callerType.toUpperCase()} | ${parsed.callerName} | ${parsed.property || 'No address'} | ${parsed.enquiry}`;
-      } catch {
+      } catch (e) {
+        console.error('Lead JSON parse error:', e.message, raw.slice(0, 300));
         summary = raw;
       }
     } catch (e) {
